@@ -1,15 +1,23 @@
-# Doubly Linked List (BinNode<T>)
+# Doubly Linked List (`BinNode<T>`)
 
 School project about two-way nodes in C#. A doubly linked list is a chain of
 nodes where each node holds a value and two references: left (previous node)
 and right (next node).
 
-The project has 3 files:
+## Files
 
-- **BinNode.cs** - the node class.
-- **BinNodeUtils.cs** - all the static methods that work on lists.
-- **Tests.cs** - automatic tests. Enable a part with `#define PART_X` at the
-  top, then run to see PASS/FAIL for each check.
+- **BinNode.cs** - the generic node class.
+- **BinNodeUtils.cs** - static methods for doubly linked lists.
+- **Tests.cs** - checks for Parts A through F.
+- **Program.cs** - entry point. It runs the checks, then demonstrates forward and backward traversal.
+
+## Running the project
+
+Open the C# Console App in Visual Studio. If you are starting from the source files, add them to a Console App project and replace the generated entry point with this project's `Program.cs`.
+
+`Main` calls `Tests.RunAll()`. All six parts are enabled by default. To run only certain parts, keep the matching `#define PART_A` through `#define PART_F` lines at the top of `Tests.cs` and comment out the others. The test runner prints pass/fail results and a summary.
+
+After the tests, `Main` links three nodes and prints `4 20 30` forward and `30 20 4` backward.
 
 ## Part A - The node class (BinNode.cs)
 
@@ -35,7 +43,7 @@ The project has 3 files:
 - `GetFirst(p)` - from any node, walks left to the first node.
 - `PrintAll(p)` - prints the whole list starting from any node.
 - `IsConsistent(first)` - checks that left and right links match each other.
-- `IsSorted(first)` - checks if the values are in ascending order.
+- `IsSorted(first)` - checks if the values are in nondecreasing order (equal values are allowed).
 
 ## Part C - Adding nodes
 
