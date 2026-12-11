@@ -66,17 +66,22 @@ namespace Doubly_Linked_List
         // Time complexity: O(n^2), due to repeated string copying.
         // Auxiliary space: O(n) for the accumulated string.
         public static void PrintForward(BinNode<int> first)//QB2
-        {//assuming first on left
+        {
             if (first == null)
             {
                 Console.WriteLine();
                 return;
             }
+
             string str = "";
             while (first != null)
             {
-                str += first.GetValue() + " ";
+                str += first.GetValue();
                 first = first.GetRight();
+                if (first != null)
+                {
+                    str += " ";
+                }
             }
             Console.WriteLine(str);
         }
@@ -236,12 +241,12 @@ namespace Doubly_Linked_List
         // Auxiliary space: O(1). Output space: one new node.
         public static BinNode<int> AddFirst(BinNode<int> first, int x)//QC1
         {//assuming first on very left
-            BinNode<int> to_add = new BinNode<int>(null, x, first);
+            BinNode<int> toAdd = new BinNode<int>(null, x, first);
 
             if (first != null)
-                first.SetLeft(to_add);
+                first.SetLeft(toAdd);
 
-            return to_add;
+            return toAdd;
         }
 
         // Time complexity: O(n), to reach the last node.
